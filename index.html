@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CAPFUN – Les règles du jeu</title>
+<meta name="claude:search" content="Site des règles de CAPFUN, un jeu de cartes à 52 cartes où l’on cherche à finir avec le moins de points. On y lit le déroulement d’un tour, les pouvoirs des cartes, le vol et les pénalités. Ambiance tapis de billard vert, laiton et cartes de poker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --felt:#0e3a2c; --felt-deep:#082a1f; --panel:#0b3226; --line:rgba(201,164,92,.35);
+  --brass:#d2ae66; --text:#f1ead8; --muted:#b9c4b4; --card:#f6f0e0; --ink:#1b1b1b; --red:#a8302f;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){--felt:#e9e2cd; --felt-deep:#dcd3b8; --panel:#f3eedd; --line:rgba(70,50,15,.3); --brass:#7d5a17; --text:#17352a; --muted:#47584d}
+}
+:root[data-theme="light"]{--felt:#e9e2cd; --felt-deep:#dcd3b8; --panel:#f3eedd; --line:rgba(70,50,15,.3); --brass:#7d5a17; --text:#17352a; --muted:#47584d}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--felt);color:var(--text);font:17px/1.65 Karla,system-ui,sans-serif;
+  background-image:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.07),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.25),transparent 60%)}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;line-height:1.15;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--felt-deep);border-bottom:1px solid var(--line);
+  display:flex;gap:22px;padding:14px 20px;overflow-x:auto;white-space:nowrap;font-size:15px;scrollbar-width:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--felt-deep);z-index:10}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--brass)}
+nav b{font-family:"Bodoni Moda",Georgia,serif;color:var(--brass);margin-right:6px}
+main{max-width:760px;margin:0 auto;padding:0 22px}
+.hero{padding:64px 0 48px;text-align:center}
+.hero h1{font-size:clamp(52px,16vw,104px);letter-spacing:.02em}
+.hero p{max-width:440px;margin:18px auto 0;color:var(--muted);font-size:19px}
+.fan{height:150px;position:relative;margin:44px auto 0;width:220px}
+.fan .pc{position:absolute;left:50%;top:0;margin-left:-40px;transform-origin:50% 140%}
+.pc{width:80px;height:112px;background:var(--card);color:var(--ink);border-radius:9px;box-shadow:0 6px 16px rgba(0,0,0,.35);
+  font-family:"Bodoni Moda",Georgia,serif;font-weight:700;position:relative}
+.pc.r{color:var(--red)}
+.pc i{position:absolute;font-style:normal;font-size:20px;line-height:1}
+.pc i:first-child{left:9px;top:8px}
+.pc i:nth-child(2){right:9px;bottom:8px;transform:rotate(180deg)}
+.pc em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:34px;opacity:.9}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,7vw,40px);margin-bottom:18px}
+h3{font-size:22px;margin:26px 0 8px;color:var(--brass)}
+p{margin:0 0 14px}
+ul{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+ol.steps{list-style:none;padding:0;margin:0 0 14px;counter-reset:s}
+ol.steps li{counter-increment:s;padding-left:46px;position:relative;margin-bottom:12px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;
+  background:var(--brass);color:#14261d;display:grid;place-items:center;font-family:"Bodoni Moda",serif;font-weight:700;font-size:15px}
+.note{background:var(--panel);border-left:3px solid var(--brass);padding:14px 18px;margin:18px 0;border-radius:0 6px 6px 0}
+.deck{display:grid;gap:22px;margin-top:22px}
+.row{display:grid;grid-template-columns:80px 1fr;gap:18px;align-items:start}
+.row h3{margin:0 0 2px}
+.row p{margin:0;color:var(--muted)}
+.row .pts{color:var(--brass);font-weight:700;font-size:15px}
+.duo{display:flex;gap:6px}.duo .pc{width:80px}
+.table{display:grid;gap:10px;margin-top:16px}
+.fail{background:var(--panel);padding:16px 18px;border-radius:6px}
+.fail h3{margin:0 0 6px;font-size:19px}
+footer{text-align:center;color:var(--muted);padding:40px 0 56px;border-top:1px solid var(--line);font-size:15px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><b>CAPFUN</b><a href="#but">But</a><a href="#depart">Mise en place</a><a href="#tour">Un tour</a><a href="#cartes">Les cartes</a><a href="#vol">Le vol</a><a href="#erreurs">Erreurs</a><a href="#fin">Fin de partie</a></nav>
+<main>
+<header class="hero">
+  <h1>CAPFUN</h1>
+  <p>Un jeu de cartes de mémoire et de réflexes. Celui qui finit avec le moins de points gagne.</p>
+  <div class="fan" aria-hidden="true">
+    <div class="pc r" style="transform:rotate(-16deg)"><i>K</i><i>K</i><em>♥</em></div>
+    <div class="pc" style="transform:rotate(0)"><i>A</i><i>A</i><em>1</em></div>
+    <div class="pc" style="transform:rotate(16deg)"><i>V</i><i>V</i><em>11</em></div>
+  </div>
+</header>
+
+<section id="but">
+  <h2>Le but du jeu</h2>
+  <p>Chaque joueur veut obtenir le moins de points possible. Pour y arriver :</p>
+  <ul>
+    <li>mémoriser ses propres cartes ;</li>
+    <li>deviner celles de ses adversaires ;</li>
+    <li>se débarrasser des cartes à forte valeur ;</li>
+    <li>utiliser les pouvoirs des cartes ;</li>
+    <li>être assez rapide pour voler les cartes identiques des autres.</li>
+  </ul>
+  <p>On peut aussi gagner d’un coup en se débarrassant de toutes ses cartes.</p>
+  <div class="note">Il faut un jeu classique de 52 cartes, sans joker, et au moins 2 joueurs.</div>
+</section>
+
+<section id="depart">
+  <h2>La mise en place</h2>
+  <ul>
+    <li>Mélangez les 52 cartes et distribuez 6 cartes face cachée à chaque joueur.</li>
+    <li>Chacun les dispose devant soi, en général sur 2 lignes de 3.</li>
+    <li>Chaque joueur regarde secrètement 2 de ses cartes, puis les repose exactement au même endroit.</li>
+    <li>Les cartes restantes forment la pioche. La défausse se construit à côté.</li>
+  </ul>
+  <div class="note">Mémorisez bien vos deux cartes : vous ne pourrez plus regarder votre jeu librement pendant la partie.</div>
+</section>
+
+<section id="tour">
+  <h2>Un tour de jeu</h2>
+  <p>À son tour, le joueur pioche une carte obligatoirement et la regarde. Deux choix s’offrent à lui.</p>
+  <h3>A. Jouer la carte piochée</h3>
+  <p>Il ne la garde pas et la pose face visible sur la défausse. Si elle a un pouvoir, il doit l’utiliser.</p>
+  <h3>B. Remplacer une carte de son jeu</h3>
+  <ol class="steps">
+    <li>Il choisit l’emplacement de la carte à remplacer.</li>
+    <li>Il y place la carte piochée, face cachée.</li>
+    <li>Il retourne l’ancienne carte et la pose sur la défausse.</li>
+    <li>Si l’ancienne carte a un pouvoir, il doit l’utiliser.</li>
+  </ol>
+  <div class="note">Exemple : vous piochez un 5 et remplacez une carte inconnue. Vous découvrez un As : vous devez utiliser son pouvoir. C’est ainsi qu’on se débarrasse peu à peu des grosses cartes tout en apprenant son jeu.</div>
+</section>
+
+<section id="cartes">
+  <h2>Valeurs et pouvoirs</h2>
+  <p>Chaque carte vaut des points. Certaines ont un pouvoir, <strong>toujours obligatoire</strong> quand la carte est jouée. Les couleurs n’ont aucune importance, sauf pour distinguer les Rois rouges des Rois noirs.</p>
+  <div class="deck">
+    <div class="row"><div class="pc"><i>A</i><i>A</i><em>1</em></div><div><h3>L’As</h3><span class="pts">1 point</span><p>Donnez une carte de la pioche à un joueur de votre choix, sans qu’il la regarde. Il la place face cachée où il veut dans son jeu, sans la regarder avant.</p></div></div>
+    <div class="row"><div class="duo"><div class="pc"><i>2</i><i>2</i><em>2–10</em></div></div><div><h3>Du 2 au 10</h3><span class="pts">Leur valeur</span><p>Aucun pouvoir.</p></div></div>
+    <div class="row"><div class="pc"><i>V</i><i>V</i><em>11</em></div><div><h3>Le Valet</h3><span class="pts">11 points</span><p>Échangez deux cartes du jeu sans les regarder : deux cartes d’adversaires, une des vôtres et une d’un adversaire, ou deux des vôtres. Elles restent face cachée.</p></div></div>
+    <div class="row"><div class="pc"><i>D</i><i>D</i><em>12</em></div><div><h3>La Dame</h3><span class="pts">12 points</span><p>Regardez en secret n’importe quelle carte du jeu, la vôtre ou celle d’un adversaire, puis reposez-la face cachée à sa place.</p></div></div>
+    <div class="row"><div class="pc"><i>R</i><i>R</i><em>♠</em></div><div><h3>Le Roi noir</h3><span class="pts">15 points</span><p>Aucun pouvoir. À écarter au plus vite.</p></div></div>
+    <div class="row"><div class="pc r"><i>R</i><i>R</i><em>♥</em></div><div><h3>Le Roi rouge</h3><span class="pts">0 point</span><p>Aucun pouvoir, mais il sert à départager les joueurs à égalité. Il vaut toujours 0, même pour cela.</p></div></div>
+  </div>
+</section>
+
+<section id="vol">
+  <h2>Le vol de carte</h2>
+  <p>Quand un joueur joue une carte, les autres peuvent jouer immédiatement une carte identique, s’ils savent en avoir une. Il faut la jouer <strong>avant que le tour passe au joueur suivant</strong>.</p>
+  <p>Exemple : A joue un As, B sait qu’il en a un aussi et le joue. A doit alors piocher 2 cartes sans les regarder et les ajouter à son jeu.</p>
+  <h3>Plusieurs vols à la suite</h3>
+  <p>Plusieurs joueurs peuvent avoir la même carte : A joue un As, B joue le sien, puis C, puis D qui avait attendu exprès. Chaque joueur volé pioche 2 cartes sans les regarder. Les joueurs interviennent dans l’ordre où ils jouent, et on peut attendre pour surprendre les autres.</p>
+  <h3>Qui profite du pouvoir ?</h3>
+  <p>Le voleur joue la carte tout de suite, et c’est lui qui utilise son pouvoir. Si A joue une Dame et que B la vole, c’est B qui regarde une carte. A n’en profite pas.</p>
+</section>
+
+<section id="erreurs">
+  <h2>Erreurs et pénalités</h2>
+  <p>Vous pouvez tenter de jouer une carte que vous pensez avoir, ou que vous pensez qu’un adversaire a. Si vous vous trompez :</p>
+  <div class="table">
+    <div class="fail"><h3>Sur votre propre carte</h3><p>Montrez-la à tout le monde et remettez-la dans votre jeu. Piochez une carte sans la regarder et ajoutez-la face cachée.</p></div>
+    <div class="fail"><h3>Sur la carte d’un adversaire</h3><p>Il la révèle à tous puis la remet à sa place. Vous, le voleur raté, piochez une carte sans la regarder et l’ajoutez à votre jeu.</p></div>
+  </div>
+</section>
+
+<section id="fin">
+  <h2>Finir la partie</h2>
+  <h3>Annoncer « FIN DE TOUR »</h3>
+  <p>À tout moment, un joueur peut crier « FIN DE TOUR ! ». Rien ne s’arrête : le jeu continue jusqu’à ce que le tour revienne au joueur qui devait jouer au moment de l’annonce. Tout le monde a ainsi un dernier passage, avec pioche, remplacements, pouvoirs et vols.</p>
+  <h3>Deux façons de gagner</h3>
+  <ul>
+    <li><strong>Plus de cartes devant soi :</strong> victoire immédiate, même si « FIN DE TOUR » a déjà été annoncé.</li>
+    <li><strong>Le moins de points :</strong> si personne n’a vidé son jeu pendant le dernier tour, chacun compte toutes ses cartes, y compris celles reçues par les As, les vols et les pénalités. Le plus petit total gagne. En cas d’égalité, le Roi rouge départage.</li>
+  </ul>
+  <h3>Quand la pioche est vide</h3>
+  <ol class="steps">
+    <li>Récupérez toute la défausse et gardez à part la carte du dessus.</li>
+    <li>Mélangez toutes les autres cartes pour former la nouvelle pioche.</li>
+    <li>Remettez la carte gardée à part sur la nouvelle défausse.</li>
+  </ol>
+</section>
+</main>
+<footer>Bonne partie, et gardez les yeux ouverts.</footer>
+</body>
+</html>
